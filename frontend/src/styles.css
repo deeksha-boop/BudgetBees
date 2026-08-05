@@ -1,0 +1,216 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-honey: var(--honey);
+  --color-honey-deep: var(--honey-deep);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--honey) 35%, transparent);
+  --shadow-glow: 0 0 40px color-mix(in oklab, var(--honey) 50%, transparent);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Honey Yellow #F4C542 */
+  --honey: oklch(0.84 0.15 85);
+  --honey-deep: oklch(0.72 0.17 70);
+
+  --background: oklch(0.99 0.01 90);
+  --foreground: oklch(0.18 0.01 80);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 80);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 80);
+
+  --primary: oklch(0.84 0.15 85);             /* honey */
+  --primary-foreground: oklch(0.18 0.01 80);  /* near-black */
+
+  --secondary: oklch(0.18 0.01 80);
+  --secondary-foreground: oklch(0.99 0.01 90);
+
+  --muted: oklch(0.96 0.01 90);
+  --muted-foreground: oklch(0.45 0.02 80);
+
+  --accent: oklch(0.95 0.06 90);
+  --accent-foreground: oklch(0.18 0.01 80);
+
+  --destructive: oklch(0.62 0.22 28);          /* #EA4335 */
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.65 0.16 145);             /* #34A853 */
+  --success-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.02 85);
+  --input: oklch(0.92 0.02 85);
+  --ring: oklch(0.72 0.17 70);
+
+  --chart-1: oklch(0.84 0.15 85);
+  --chart-2: oklch(0.65 0.16 145);
+  --chart-3: oklch(0.62 0.22 28);
+  --chart-4: oklch(0.55 0.15 250);
+  --chart-5: oklch(0.72 0.17 70);
+
+  --sidebar: oklch(0.99 0.01 90);
+  --sidebar-foreground: oklch(0.18 0.01 80);
+  --sidebar-primary: oklch(0.84 0.15 85);
+  --sidebar-primary-foreground: oklch(0.18 0.01 80);
+  --sidebar-accent: oklch(0.95 0.06 90);
+  --sidebar-accent-foreground: oklch(0.18 0.01 80);
+  --sidebar-border: oklch(0.92 0.02 85);
+  --sidebar-ring: oklch(0.72 0.17 70);
+}
+
+.dark {
+  --background: oklch(0.18 0.01 80);
+  --foreground: oklch(0.99 0.01 90);
+  --card: oklch(0.22 0.01 80);
+  --card-foreground: oklch(0.99 0.01 90);
+  --popover: oklch(0.22 0.01 80);
+  --popover-foreground: oklch(0.99 0.01 90);
+  --primary: oklch(0.84 0.15 85);
+  --primary-foreground: oklch(0.18 0.01 80);
+  --secondary: oklch(0.28 0.02 80);
+  --secondary-foreground: oklch(0.99 0.01 90);
+  --muted: oklch(0.28 0.02 80);
+  --muted-foreground: oklch(0.7 0.02 80);
+  --accent: oklch(0.32 0.05 85);
+  --accent-foreground: oklch(0.99 0.01 90);
+  --destructive: oklch(0.62 0.22 28);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.65 0.16 145);
+  --success-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.17 70);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image:
+      radial-gradient(circle at 10% 0%, color-mix(in oklab, var(--honey) 18%, transparent), transparent 50%),
+      radial-gradient(circle at 90% 100%, color-mix(in oklab, var(--honey-deep) 12%, transparent), transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .bg-gradient-honey {
+    background-image: linear-gradient(135deg, var(--honey) 0%, var(--honey-deep) 100%);
+  }
+  .text-gradient-honey {
+    background-image: linear-gradient(135deg, var(--honey-deep), var(--honey));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float { animation: float-y 4s ease-in-out infinite; }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 6s linear infinite; }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: color-mix(in oklab, var(--card) 60%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid color-mix(in oklab, var(--honey) 25%, transparent);
+  }
+  .glass-strong {
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid color-mix(in oklab, var(--honey) 35%, transparent);
+  }
+
+  /* Bee cursor */
+  .bee-cursor, .bee-cursor * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text x='2' y='24' font-size='22'>🐝</text></svg>") 6 6, auto;
+  }
+
+  /* Wing flutter */
+  @keyframes wing-flutter {
+    0%, 100% { transform: scaleY(1) rotate(0); }
+    50% { transform: scaleY(0.4) rotate(-3deg); }
+  }
+  .animate-wing { animation: wing-flutter 0.18s ease-in-out infinite; transform-origin: center bottom; }
+
+  /* Sparkle / coin sparkle */
+  @keyframes sparkle-float {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-80px) scale(1.1); opacity: 0; }
+  }
+  .animate-sparkle { animation: sparkle-float 2.4s ease-out infinite; }
+
+  /* Soft glow pulse */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 30px color-mix(in oklab, var(--honey) 35%, transparent); }
+    50% { box-shadow: 0 0 70px color-mix(in oklab, var(--honey) 65%, transparent); }
+  }
+  .animate-glow { animation: glow-pulse 3s ease-in-out infinite; }
+
+  /* Coin flip */
+  @keyframes coin-flip {
+    0% { transform: rotateY(0); }
+    100% { transform: rotateY(1440deg); }
+  }
+  .animate-coin-flip { animation: coin-flip 1.4s ease-out; transform-style: preserve-3d; }
+
+  /* Fade in up */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.6s ease-out both; }
+}

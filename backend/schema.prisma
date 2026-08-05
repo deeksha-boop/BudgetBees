@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  salary    Float    @default(50000)
+  avatar    String   @default("bee")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Progress     Progress?
+  GameSessions GameSession[]
+}
+
+model Progress {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  xp                   Int      @default(0)
+  coins                Float    @default(0)
+  level                Int      @default(1)
+  streak               Int      @default(0)
+  lastLogin            DateTime @default(now())
+  financialHealthScore Float    @default(50)
+  savingsRate          Float    @default(0)
+
+  unlockedBadges   String @default("[]")
+  calcsTried       String @default("[]")
+  xpHistory        String @default("[]")
+  monthlySnapshots String @default("[]")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GameSession {
+  id       String @id @default(uuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameType String
+  status   String @default("active")
+
+  state   String @default("{}")
+  result  String @default("{}")
+  choices String @default("[]")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
