@@ -24,7 +24,7 @@ BudgetBees/
 │
 ├── backend/               # Node.js + Express + MongoDB backend
 │   ├── server/
-│   │   ├── config/db.js         # MongoDB Atlas connection
+│   │   ├── config/db.js         # PostgreSQL and Prisma ORM
 │   │   ├── models/              # User, Progress, Badge, GameSession
 │   │   ├── controllers/         # auth, user, progress, badge, game
 │   │   ├── routes/              # /api/auth, /api/user, /api/progress, /api/badges, /api/game
